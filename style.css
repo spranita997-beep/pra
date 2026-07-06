@@ -1,0 +1,1306 @@
+/* Core Layout Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Fixed Header Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 10px 5%;
+    border-bottom: 1px solid #eaeaea;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+
+.logo-circle{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    overflow:hidden;
+}
+
+.logo-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+.director-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.director-info strong { font-size: 1rem; }
+.director-info span { font-size: 0.8rem; color: #666; }
+
+.company-name {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 2px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: #007bff; }
+
+/* FIX: NEW FULL-SCREEN VIDEO HERO LAYOUT */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Forces home info to fill the EXACT layout window screen height */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+    margin-top: 60px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+
+
+.category-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: white;
+    color: #222;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ======================================================
+   STRICT GRID CONTROL & PROPERTY IMAGE RATIO RESTORATION
+   ====================================================== */
+
+/* Force the container to handle columns correctly even if elements are hidden */
+#rentGrid.property-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    gap: 24px !important;
+    width: 100% !important;
+}
+
+/* Force the card to never stretch wider than its native column layout */
+#rentGrid .property-card {
+    width: 100% !important;
+    max-width: 380px !important;
+    justify-self: center !important; /* Centers the item nicely inside its layout lane */
+}
+
+/* Force a strict, professional bounding box around the asset files */
+#rentGrid .card-media {
+    width: 100% !important;
+    height: 240px !important; /* Absolute height control for all filtered elements */
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Force the image files to scale dynamically into a crop matrix, completely eliminating stretching */
+#rentGrid .card-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Crops edges seamlessly instead of squishing your real estate graphics */
+    object-position: center !important; /* Keeps the middle structural elements in focal point view */
+}
+
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.scroll-indicator i {
+    font-size: 1.5rem;
+    margin-top: 8px;
+}
+
+/* Clean Spacing for Subsequent Content Sections */
+.content-section {
+    min-height: 100vh; /* Every subsequent handwritten wireframe block gets individual screen priority */
+    padding: 100px 5% 60px 5%; /* Generous room for navbar overlap clearance */
+    display: flex;
+    align-items: center;
+}
+
+.section-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.services-bg { background-color: #ffffff; }
+.about-bg { background-color: #ffffff; }
+
+h2 {
+    font-size: 2.2rem;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.services-list {
+    margin-left: 25px;
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+}
+
+.services-list li { margin-bottom: 10px; font-weight: 500; }
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header-row h3 { font-size: 1.6rem; font-weight: 600; }
+.view-all { color: #007bff; text-decoration: none; font-weight: bold; }
+.view-all:hover { text-decoration: underline; }
+
+
+/* Premium Media Box Formatting */
+.card-media { 
+    position: relative; 
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Perfectly balances width and height on both Android and Desktop */
+    overflow: hidden;
+    background-color: #f0f0f0; /* Soft placeholder background while images load */
+}
+
+.card-media img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Ensures images never stretch or look distorted */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Ultra-smooth hover transition */
+}
+
+/* Hover Effect: Deep cinematic zoom inside the frame */
+.property-card:hover .card-media img {
+    transform: scale(1.08);
+}
+
+/* Make sure the badge overlays stay crisp and on top of the zooming image */
+.card-badges {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Refined Slide Arrow Button */
+.slide-arrow {
+    position: absolute; 
+    right: 15px; 
+    top: 50%; 
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.92); 
+    border: none; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%;
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 10;
+    transition: all 0.2s ease;
+    color: #333;
+}
+
+.slide-arrow:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-50%) scale(1.05);
+}
+
+
+/* Property Grid Components */
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.property-card {
+    background-color: white;
+    border: 1px solid #e1e8ed;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+.card-badges {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: #fdfdfd;
+}
+
+.badge { padding: 4px 12px; font-size: 0.8rem; border-radius: 4px; font-weight: bold; }
+.badge.feature { background-color: #ffc107; color: #000; }
+.badge.status { background-color: #28a745; color: #fff; }
+.badge.status.sale { background-color: #dc3545; }
+
+.card-media { position: relative; height: 200px; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.slide-arrow {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    background: white; border: none; width: 35px; height: 35px; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.card-content { padding: 20px; }
+.card-content .price { font-size: 1.5rem; font-weight: bold; margin-bottom: 5px; }
+.card-content .house-detail { font-weight: 600; color: #555; }
+.card-content .location { font-size: 0.95rem; color: #777; margin-bottom: 15px; }
+
+/* --- DETAILS BUTTONS FIX --- */
+.details-btn {
+    background-color: var(--text-main) !important;
+    color: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Add a subtle interactive hover effect */
+.details-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.details-btn:active {
+    transform: translateY(0);
+}
+/* About Box Layout */
+.about-content {
+    background-color: white; padding: 40px; border-radius: 12px;
+    border-left: 6px solid #007bff; box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    font-size: 1.2rem; line-height: 1.8;
+}
+
+/* Visited Card Display Layout */
+.visited-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+}
+
+.visited-card {
+    background: white; border: 1px solid #eee; border-radius: 10px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 190px;
+}
+
+.visited-info h4 { font-size: 1.1rem; color: #222; }
+.visited-info .attributes { font-size: 0.9rem; color: #888; margin-top: 5px; }
+.visited-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+.visited-footer .price { font-weight: bold; color: #007bff; font-size: 1.1rem; }
+
+.like-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: #dc3545; }
+
+/* Footer and Lead Contacts Section */
+.site-footer {
+    background-color: #1a1a1a; color: #f8f9fa; padding: 80px 5% 0 5%;
+}
+
+.footer-container {
+    max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 50px; padding-bottom: 50px;
+}
+
+.contact-form-block h3 { font-size: 1.8rem; margin-bottom: 25px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; }
+.form-group input, .form-group textarea {
+    width: 100%; padding: 12px; background-color: #2b2b2b; border: 1px solid #3d3d3d; color: white; border-radius: 6px;
+}
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: #007bff; }
+.submit-btn {
+    background: transparent; color: white; border: 2px solid white; padding: 12px 30px; font-weight: bold; cursor: pointer; transition: all 0.3s;
+}
+.submit-btn:hover { background-color: white; color: #1a1a1a; }
+
+.social-channels h4 { font-size: 1.4rem; margin-bottom: 25px; }
+.social-icons { display: flex; flex-direction: column; gap: 15px; }
+.social-icons a { color: #ccc; text-decoration: none; font-size: 1.1rem; }
+.social-icons a:hover { color: #007bff; }
+.copyright-bar { text-align: center; padding: 25px; border-top: 1px solid #2b2b2b; color: #888; font-size: 0.9rem; }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; padding: 15px; }
+    .nav-links { margin-top: 10px; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .footer-container { grid-template-columns: 1fr; }
+}
+
+/* Simple animation logic helper */
+.animate-bounce {
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Interactive Details Dialog Box Component styling */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2000;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1; pointer-events: auto;
+}
+
+.modal-box {
+    background: white; padding: 35px; border-radius: 12px;
+    max-width: 500px; width: 90%; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); } to { transform: scale(1); }
+}
+
+.close-modal-btn {
+    position: absolute; top: 15px; right: 20px;
+    background: none; border: none; font-size: 2rem;
+    cursor: pointer; color: #666;
+}
+
+.modal-price { font-size: 1.6rem; font-weight: bold; color: #007bff; margin: 10px 0; }
+hr { margin: 15px 0; border: 0; border-top: 1px solid #eee; }
+
+.book-tour-btn {
+    width: 100%; background: #007bff; color: white; border: none;
+    padding: 12px; margin-top: 20px; font-weight: bold; border-radius: 6px;
+    cursor: pointer; transition: background 0.3s;
+}
+.book-tour-btn:hover { background: #0056b3; }
+.title-text { font-weight: bold; font-size: 1.1rem; margin: 5px 0; }
+.visited-card { cursor: pointer; }
+/* Visited Media Box Formatting */
+.visited-media {
+    width: 100%;
+    height: 150px; /* Perfectly sized to keep the card balanced */
+    margin-top: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.visited-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effect to make it feel premium */
+.visited-card:hover .visited-media img {
+    transform: scale(1.05);
+}
+
+/* Make sure the visited card flows beautifully from top to bottom */
+.visited-card {
+    background: white; 
+    border: 1px solid #eee; 
+    border-radius: 12px; 
+    padding: 20px;
+    display: flex; 
+    flex-direction: column; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.visited-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+:root {
+    /* --- LIGHT MODE VARIABLES --- */
+    --bg-primary: #ffffff;       /* Main page background */
+    --bg-surface: #f8f9fa;       /* Header, footer, alternating sections */
+    --bg-card: #ffffff;          /* Property card backgrounds */
+    --text-main: #1a1a1a;        /* Main headings and prominent text */
+    --text-muted: #555555;       /* Paragraphs, locations, attributes */
+    --border-color: #e2e8f0;     /* Soft lines and input borders */
+    --accent-color: #0070f3;     /* Links, feature colors */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+
+}
+    
+   
+/* --- MINIMALIST THEME TOGGLE BUTTON (BOTH MODES) --- */
+.theme-toggle-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 20px !important;
+    font: 700 0.95rem system-ui, sans-serif !important;
+    border-radius: 50px !important;
+    cursor: pointer !important;
+    z-index: 999 !important;
+    position: relative !important;
+    transition: all 0.2s ease !important;
+    
+    /* Light Mode Default Styling */
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+}
+.theme-toggle-btn i { color: #ffd43b !important; } /* Gold sun */
+.theme-toggle-btn:hover { transform: translateY(-2px) !important; background: #f8f9fa !important; }
+
+/* Dark Mode Overrides */
+body.dark-mode .theme-toggle-btn {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #334155 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important;
+}
+body.dark-mode .theme-toggle-btn i { color: #93c5fd !important; } /* Blue moon */
+body.dark-mode .theme-toggle-btn:hover { background: #2d3748 !important; }
+
+
+
+body.dark-mode {
+    /* --- DARK MODE OVERRIDES --- */
+    --bg-primary: #121212;       
+    --bg-surface: #1e1e1e;       
+    --bg-card: #252525;          
+    --text-main: #f8f9fa;        
+    --text-muted: #cbd5e1;       
+    --border-color: #334155;     
+    --accent-color: #3b82f6;     
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    
+    --btn-toggle-bg: #ffffff;
+    --btn-toggle-text: #1a1a1a;
+}
+
+/* --- GLOBAL LAYOUT & TRANSITIONS --- */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* --- NAVBAR ACCORDANCE --- */
+.navbar {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+.company-name, .director-info strong {
+    color: var(--text-main) !important;
+}
+.director-info span {
+    color: var(--text-muted) !important;
+}
+.nav-links a {
+    color: var(--text-main) !important;
+    transition: color 0.2s ease;
+}
+.nav-links a:hover {
+    color: var(--accent-color) !important;
+}
+
+/* --- HERO TEXT OVERLAY (Always readable over video background) --- */
+.hero-content h1 {
+    color: #ffffff !important; /* Keep white so it pops over the dark video overlay */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.scroll-indicator p, .scroll-indicator i {
+    color: #ffffff !important;
+}
+
+/* --- SECTION WRAPPERS (Fixes hidden text inside services/about) --- */
+.content-section {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-main) !important;
+}
+.services-bg, .about-bg {
+    background-color: var(--bg-surface) !important; /* Alternating background rows */
+}
+
+/* --- HEADINGS & STATIC TEXT GLOBAL FORCE --- */
+h1, h2, h3, h4, h5, h6, strong, .title-text, .price {
+    color: var(--text-main) !important;
+}
+p, span, li, label, .about-content p {
+    color: var(--text-muted) !important;
+}
+
+/* --- PROPERTY CARDS & VISITED CARDS --- */
+.property-card, .visited-card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow) !important;
+    color: var(--text-main) !important;
+}
+.location, .attributes {
+    color: var(--text-muted) !important;
+}
+.location i {
+    color: var(--accent-color);
+}
+
+/* --- CONTACT FORM FIELD SYSTEM --- */
+.site-footer {
+    background-color: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-main) !important;
+}
+.form-group label {
+    color: var(--text-main) !important;
+}
+.form-group input, .form-group textarea {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px;
+    padding: 10px;
+    transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent-color) !important;
+    outline: none;
+}
+.social-channels a {
+    color: var(--text-main) !important;
+}
+
+/* --- MODAL DIALOGUES --- */
+.modal-box {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+.modal-box hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* --- THE SLEEK TOGGLE BUTTON --- */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--btn-toggle-bg) !important;
+    color: var(--btn-toggle-text) !important;
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.theme-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+.theme-toggle-btn i {
+    font-size: 1rem;
+    color: var(--btn-toggle-text) !important;
+}
+/* --- ABOUT US TEXT DISAPPEARING FIX --- */
+#about.content-section.about-bg,
+.about-content,
+.about-content p {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-muted) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ensure the heading stands out cleanly too */
+#about h2 {
+    color: var(--text-main) !important;
+}
+
+
+
+/* ==========================================
+   FEEDBACK & TESTIMONIALS STYLE SYSTEM
+   ========================================== */
+.feedback-bg {
+    background-color: var(--bg-primary) !important;
+}
+
+.section-subtitle-center {
+    text-align: center;
+    color: var(--text-muted) !important;
+    margin-bottom: 40px;
+    font-size: 1rem;
+}
+
+.feedback-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 30px !important;
+    max-width: 1000px;
+    margin: 0 auto !important;
+}
+
+.feedback-card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+    padding: 30px !important;
+    box-shadow: var(--shadow) !important;
+    transition: transform 0.3s ease;
+}
+
+.feedback-card:hover {
+    transform: translateY(-5px);
+}
+
+.client-rating {
+    color: #ffb100 !important; /* Gold star colors */
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.client-quote {
+    font-style: italic;
+    color: var(--text-main) !important;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.client-info-block {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+
+.client-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--accent-color, #0070f3);
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.client-name {
+    margin: 0 !important;
+    color: var(--text-main) !important;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.client-tag {
+    font-size: 0.85rem;
+    color: var(--text-muted) !important;
+}
+
+/* ==========================================
+   FIXED VIEW ALL GALLERY & OVERLAY SYSTEM
+   ========================================== */
+
+/* 1. Global Overlay (Handles both Details Modal and Gallery Modal) */
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(0, 0, 0, 0.75) !important; /* Slightly darker back-drop for focus */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 9999 !important; /* Forces it over your header navigation */
+    
+    /* Strict Default State: Invisible and non-clickable */
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.25s ease-in-out !important;
+}
+
+/* 2. Critical Active State Switcher */
+.modal-overlay.active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* 3. The Photo Gallery Box Container */
+.gallery-box {
+    background-color: var(--bg-card, #ffffff) !important;
+    color: var(--text-main, #1a1a1a) !important;
+    max-width: 850px !important;
+    width: 90% !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important; /* Allows scrolling down inside the popup if there are many images */
+    border-radius: 12px !important;
+    padding: 30px !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4) !important;
+    position: relative !important;
+}
+
+/* 4. Beautiful Clean Grid Layout Inside the Gallery Window */
+.gallery-images-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+    gap: 16px !important;
+    margin-top: 25px !important;
+    padding-bottom: 10px !important;
+}
+
+/* 5. Perfect Image Constraints (No Stretching/Rectangles!) */
+.gallery-item-img {
+    width: 100% !important;
+    height: 170px !important; /* Fixed proportional bounding box */
+    object-fit: cover !important; /* Smoothly crops images instead of stretching them out */
+    object-position: center !important; /* Centers the focus of the photo */
+    border-radius: 8px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* 6. Interaction States */
+.gallery-item-img:hover {
+    transform: scale(1.03) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2) !important;
+    cursor: pointer;
+}
+
+/* 7. Close Modal Close Button Position alignment */
+.close-modal-btn {
+    position: absolute !important;
+    top: 15px !important;
+    right: 20px !important;
+    background: none !important;
+    border: none !important;
+    font-size: 2rem !important;
+    color: var(--text-muted, #777) !important;
+    cursor: pointer !important;
+    transition: color 0.2s ease !important;
+}
+
+.close-modal-btn:hover {
+    color: #ff385c !important; /* Changes to attention red color on hovering action */
+}
+
+
+
+/* ==========================================
+   CONTACT FORM SUBMIT BUTTON COLOR FIX
+   ========================================== */
+
+/* Target your form's submit button directly */
+#contactForm button[type="submit"],
+#contactForm .send-message-btn {
+    background-color: #0070f3 !important; /* Premium high-contrast blue */
+    color: #ffffff !important;            /* Pure white text so it never disappears */
+    border: none !important;
+    padding: 12px 28px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    visibility: visible !important;       /* Forces it to stay visible */
+    opacity: 1 !important;                /* Forces it to be completely solid */
+    transition: background-color 0.2s ease, transform 0.1s ease !important;
+    box-shadow: 0 4px 12px rgba(0, 112, 243, 0.2) !important;
+}
+
+/* Hover state for better user interaction */
+#contactForm button[type="submit"]:hover,
+#contactForm .send-message-btn:hover {
+    background-color: #0051bb !important; /* Slightly darker blue on hover */
+    transform: translateY(-1px) !important;
+}
+
+/* Active pressing state */
+#contactForm button[type="submit"]:active,
+#contactForm .send-message-btn:active {
+    transform: translateY(1px) !important;
+}
+
+
+/* ==========================================
+   FULL-SCREEN LIGHTBOX ENLARGER SYSTEM
+   ========================================== */
+.lightbox-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(0, 0, 0, 0.92) !important; /* Super dark premium backdrop */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important; /* Keeps it on top of the gallery grid layer */
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease-in-out !important;
+}
+
+/* Open state indicator hook class */
+.lightbox-overlay.active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* The Big Image element alignment presets */
+#lightboxTargetImg {
+    max-width: 90% !important;
+    max-height: 85vh !important;
+    object-fit: contain !important; /* Preserves exact proportions without cropping */
+    border-radius: 4px !important;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6) !important;
+    user-select: none;
+}
+
+/* Close button for full screen image view */
+.lightbox-close {
+    position: absolute !important;
+    top: 20px !important;
+    right: 25px !important;
+    background: none !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 3rem !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+    transition: color 0.2s ease !important;
+}
+
+.lightbox-close:hover {
+    color: #ff385c !important;
+}
+
+/* ==========================================
+   THE ULTIMATE PREMIUM RECENTLY VISITED FIX
+   ========================================== */
+
+/* 1. Restrict the grid layout so cards don't stretch into massive rows */
+.visited-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 24px !important;
+    margin-top: 30px !important;
+    justify-content: flex-start !important; /* Aligns cards naturally to the left */
+}
+
+/* 2. Lock the individual card width so it matches your main section cards */
+.visited-card {
+    width: 100% !important;
+    max-width: 320px !important; /* Forces the card to be a perfect compact width */
+    background-color: var(--bg-card, #ffffff) !important;
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)) !important;
+    border-radius: 16px !important; /* Smooth elegant round borders */
+    overflow: hidden !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease !important;
+}
+
+.visited-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 3. Perfect Aspect Ratio for the image box */
+.visited-grid .visited-media {
+    width: 100% !important;
+    height: 210px !important; /* Locks a beautiful professional height */
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+/* 4. Magic Crop rule to clean up any stretching completely */
+.visited-grid .visited-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Safely crops image borders without squeezing the view */
+    object-position: center !important;
+    transition: transform 0.5s ease !important;
+}
+
+.visited-card:hover .visited-media img {
+    transform: scale(1.05) !important; /* Cinematic subtle zoom effect */
+}
+
+/* 5. Polish Content Text Layout inside card */
+.visited-grid .visited-content {
+    padding: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.visited-grid .visited-content .price {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: var(--accent-color, #0070f3) !important;
+    margin: 0 !important;
+}
+
+.visited-grid .visited-content .title-text {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: var(--text-main, #1a1a1a) !important;
+    margin: 0 !important;
+}
+
+
+
+
+/* ==========================================
+   MOBILE HAMBURGER MENU STYLES (UNDER 768px)
+   ========================================== */
+
+/* 1. Hide the hamburger button completely on laptops/desktops */
+.mobile-hamburger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    padding: 0;
+    z-index: 9999;
+}
+
+.mobile-hamburger-btn .bar {
+    width: 100%;
+    height: 3px;
+    background-color: #333; /* Color of the hamburger lines */
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* 2. Mobile and Android Phone Only Styling */
+@media (max-width: 768px) {
+    /* Show the hamburger button on phone screens */
+    .mobile-hamburger-btn {
+        display: flex !important;
+    }
+
+    /* Target your existing navigation container and turn it into a fullscreen drawer */
+    .nav-links, nav ul {
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important; /* Hidden off-screen to the right by default */
+        width: 75% !important;   /* Occupies 75% of the mobile screen width */
+        height: 100vh !important;
+        background-color: #ffffff !important; /* Solid background color for the menu drawer */
+        box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1) !important;
+        
+        /* Layout links in a clean vertical stack */
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 24px !important;
+        
+        transition: right 0.4s cubic-bezier(0.1, 1, 0.1, 1) !important;
+        z-index: 9998 !important;
+    }
+
+    /* When active, slide the drawer cleanly into view */
+    .nav-links.mobile-menu-open, nav ul.mobile-menu-open {
+        right: 0 !important;
+    }
+
+    /* Beautiful 3-line morphing animation into an 'X' shape when opened */
+    .mobile-hamburger-btn.is-active .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg) !important;
+    }
+    .mobile-hamburger-btn.is-active .bar:nth-child(2) {
+        opacity: 0 !important;
+    }
+    .mobile-hamburger-btn.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg) !important;
+    }
+}
+
+/* ==========================================================
+   ADVANCED PREMIUM MOBILE NAVIGATION (ANTI-DARK MODE VANISH)
+   ========================================================== */
+
+/* 1. Base configuration for the interactive Hamburger Action Button */
+.mobile-hamburger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    padding: 0;
+    z-index: 99999 !important; /* Forces it over any element layer */
+}
+
+/* Base lines default: Premium Charcoal Black */
+.mobile-hamburger-btn .bar {
+    width: 100%;
+    height: 3px;
+    background-color: #1a1a1a !important; 
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+/* ANTI-VANISH TRIGGER FOR BUTTON: Instantly converts lines to clean white in dark mode */
+body.dark-mode .mobile-hamburger-btn .bar,
+body.dark .mobile-hamburger-btn .bar,
+.dark-theme .mobile-hamburger-btn .bar,
+[data-theme="dark"] .mobile-hamburger-btn .bar {
+    background-color: #ffffff !important;
+}
+
+/* 2. Responsive Android Mobile System Engine */
+@media (max-width: 768px) {
+    .mobile-hamburger-btn {
+        display: flex !important;
+    }
+
+    /* THE ULTRA-ADVANCED INTERACTIVE BACKGROUND DRAWER */
+    .nav-links, nav ul {
+        position: fixed !important;
+        top: 0 !important;
+        right: -110% !important; /* Safely tucked away off-screen */
+        width: 85% !important;
+        height: 100vh !important;
+        
+        /* Premium Background: Smooth Frosted Aurora Glass Mesh */
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(240, 244, 255, 0.75)) !important;
+        backdrop-filter: blur(25px) !important;
+        -webkit-backdrop-filter: blur(25px) !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.4) !important;
+        
+        box-shadow: -15px 0 40px rgba(0, 0, 0, 0.08) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; /* Elegant modern left-alignment padding */
+        justify-content: center !important;
+        gap: 32px !important;
+        padding-left: 45px !important;
+        box-sizing: border-box !important;
+        
+        transition: right 0.5s cubic-bezier(0.1, 1, 0.1, 1) !important;
+        z-index: 99998 !important;
+    }
+
+    /* DEFAULT TEXT LINKS: Bold, visible, and interactive dark charcoal */
+    .nav-links a, nav ul a {
+        color: #111111 !important;
+        font-weight: 700 !important;
+        font-size: 1.4rem !important;
+        letter-spacing: 0.5px !important;
+        text-decoration: none !important;
+        display: inline-block !important;
+        position: relative !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Attracting Micro-Interaction: Growing line indicator when pressed or touched */
+    .nav-links a::after, nav ul a::after {
+        content: '' !important;
+        position: absolute !important;
+        bottom: -5px !important;
+        left: 0 !important;
+        width: 0% !important;
+        height: 3px !important;
+        background: #007bff !important; /* Premium Blue Accent Color */
+        border-radius: 2px !important;
+        transition: width 0.3s ease !important;
+    }
+    .nav-links a:active::after, nav ul a:active::after {
+        width: 60% !important;
+    }
+
+    /* ==========================================================
+       THE COMPLETE DARK MODE FORCE FIX (TEXT WILL NEVER INVISIBLE)
+       ========================================================== */
+    body.dark-mode .nav-links, body.dark .nav-links,
+    body.dark-mode nav ul, body.dark nav ul,
+    .dark-theme .nav-links, .dark-theme nav ul,
+    [data-theme="dark"] .nav-links, [data-theme="dark"] nav ul {
+        /* Deep futuristic Cyber-Glass Background for dark mode */
+        background: linear-gradient(135deg, rgba(15, 15, 20, 0.9), rgba(25, 25, 35, 0.8)) !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: -15px 0 40px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* FORCES TEXT TO ABSOLUTE CRISP BRIGHT NEON WHITE IN DARK THEME */
+    body.dark-mode .nav-links a, body.dark .nav-links a,
+    body.dark-mode nav ul a, body.dark nav ul a,
+    .dark-theme .nav-links a, .dark-theme nav ul a,
+    [data-theme="dark"] .nav-links a, [data-theme="dark"] nav ul a {
+        color: #ffffff !important;
+        text-shadow: 0 2px 10px rgba(255, 255, 255, 0.15) !important; /* Soft premium glow */
+    }
+
+    /* Changes the touch underline bar to a beautiful electric cyan during dark mode */
+    body.dark-mode .nav-links a::after, body.dark nav ul a::after {
+        background: #00f0ff !important;
+    }
+
+    /* ==========================================================
+       DRAWER STATE & ACTIVE MORPHING EFFECTS
+       ========================================================== */
+    .nav-links.mobile-menu-open, nav ul.mobile-menu-open {
+        right: 0 !important; /* Slides out smoothly onto screen */
+    }
+
+    /* Smooth 3-Line transformation into an active interactive closing 'X' */
+    .mobile-hamburger-btn.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg) !important;
+    }
+    .mobile-hamburger-btn.is-active .bar:nth-child(2) {
+        opacity: 0 !important;
+        transform: scale(0) !important;
+    }
+    .mobile-hamburger-btn.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg) !important;
+    }
+}
+
+.review-btn-container{
+    text-align:center;
+    margin:25px 0 40px;
+}
+
+.review-btn{
+    display:inline-block;
+    padding:12px 28px;
+    background:#007bff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s ease;
+}
+
+.review-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,123,255,0.3);
+}

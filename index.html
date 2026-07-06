@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Partner Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo-circle">
+    <img src="logo.jpeg" alt="Logo">
+            <div class="director-info">
+                <strong>Sagar Dahal</strong>
+                <span>Director</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <span class="company-name">Rental Partner Limited</span>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#sales">For Sale</a>
+                <a href="#about">About us</a>
+                <a href="#properties">Properties</a>
+                <a href="#feedback">Feedback</a>
+                <a href="#contact">Contact</a>
+
+<button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+    <i class="fas fa-moon"></i> <span id="themeText">Dark Mode</span>
+</button>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <section id="home" class="hero-section">
+        <video id="heroVideo" autoplay muted loop playsinline class="bg-video">
+            <source src="ho.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Trusted Rental Solutions in London.</h1>
+            <div class="category-filters">
+                <button class="filter-btn" data-target="house"><i class="fas fa-home"></i> Houses for Rent</button>
+                <button class="filter-btn" data-target="apartment"><i class="fas fa-building"></i> Apartments for Rent</button>
+                <button class="filter-btn" data-target="flat"><i class="fas fa-key"></i> Flats for Rent</button>
+                <button class="filter-btn clear-filter-btn" data-target="all" style="display:none;">Show All</button>
+
+            </div>
+            <div class="scroll-indicator">
+                <p>Scroll Down to Explore</p>
+                <i class="fas fa-chevron-down animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="content-section services-bg">
+        <div class="section-container">
+            <h2>Explore Our Services</h2>
+            <ol class="services-list">
+                <li>Buy Apartment</li>
+                <li>Rent Management</li>
+                <li>Rent Property now</li>
+                <li>Buy home</li>
+            </ol>
+
+            <div class="section-header-row">
+                <h3>Properties For Rent</h3>
+                <a href="javascript:void(0);" class="view-all" id="viewAllsale">View All</a>
+            </div>
+
+
+            <div class="property-grid" id="rentGrid">
+                <div class="property-card" data-category="house">
+                    <div class="card-badges">
+                        <span class="badge feature">Feature</span>
+                        <span class="badge status">For Rent</span>
+                    </div>
+                    <div class="card-media" 
+                         data-images='["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80"]' 
+                         data-index="0">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="House">
+                        <button class="slide-arrow" aria-label="Next Image"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p class="price">£1,500 / mo</p>
+                        <p class="title-text">Luxury Suburban House</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Stratford, London</p>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-category="apartment">
+                    <div class="card-badges">
+                        <span class="badge feature">Feature</span>
+                        <span class="badge status">For Rent</span>
+                    </div>
+                    <div class="card-media" 
+                         data-images='["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80"]' 
+                         data-index="0">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Apartment">
+                        <button class="slide-arrow" aria-label="Next Image"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p class="price">£1,850 / mo</p>
+                        <p class="title-text">Premium Skyline Apartment</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Greenwich, London</p>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-category="flat">
+                    <div class="card-badges">
+                        <span class="badge feature">Feature</span>
+                        <span class="badge status">For Rent</span>
+                    </div>
+                    <div class="card-media" 
+                         data-images='["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80"]' 
+                         data-index="0">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Flat">
+                        <button class="slide-arrow" aria-label="Next Image"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p class="price">£2,100 / mo</p>
+                        <p class="title-text">Modern City Center Flat</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Canary Wharf, London</p>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sales" class="content-section">
+        <div class="section-container">
+            <div class="section-header-row">
+                <h3>House For Sale</h3>
+                <a href="javascript:void(0);" class="view-all" id="viewAllSale">View all</a>
+            </div>
+
+            <div class="property-grid">
+                <div class="property-card">
+                    <div class="card-badges">
+                        <span class="badge feature">Feature</span>
+                        <span class="badge status sale">For sale</span>
+                    </div>
+                    <div class="card-media" data-images='["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80"]' data-index="0">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="House Sale">
+                        <button class="slide-arrow"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p class="price">£450,000</p>
+                        <p class="title-text">3 Bed Luxury House</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Croydon, London</p>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <div class="card-badges">
+                        <span class="badge feature">Feature</span>
+                        <span class="badge status sale">For sale</span>
+                    </div>
+                    <div class="card-media" data-images='["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80"]' data-index="0">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="House Sale">
+                        <button class="slide-arrow"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p class="price">£620,000</p>
+                        <p class="title-text">4 Bed Family House</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Wembley, London</p>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <div class="card-badges">
+                        <span class="badge feature">Feature</span>
+                        <span class="badge status sale">For sale</span>
+                    </div>
+                    <div class="card-media" data-images='["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1600210492493-49a44b50b553?auto=format&fit=crop&w=600&q=80"]' data-index="0">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="House Sale">
+                        <button class="slide-arrow"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p class="price">£395,000</p>
+                        <p class="title-text">2 Bed Modern House</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Barking, London</p>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="content-section about-bg">
+        <div class="section-container">
+            <h2>About us</h2>
+            <div class="about-content">
+                <p>Welcome to Rental Partner Limited. Under the leadership of our director, Sagar Dahal, we provide unmatched, premium real estate rental and management services across London. Whether you are looking to purchase your dream apartment or seeking seamless property management, we match you with solutions tailored perfectly to your lifestyle.</p>
+            </div>
+        </div>
+    </section>
+
+   <section id="properties" class="content-section">
+        <div class="section-container">
+            <h2>Your Recently Visited Properties</h2>
+            <div class="visited-grid">
+                
+                <div class="visited-card">
+                    <div class="card-badges">
+                        <span class="badge status">For Rent</span>
+                    </div>
+                    <div class="visited-media">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Room in East Ham">
+                    </div>
+                    <div class="visited-info">
+                        <h4 class="title-text">Single Room in East Ham, London</h4>
+                        <p class="attributes">Bed 1 / Bathroom 1</p>
+                    </div>
+                    <div class="visited-footer">
+                        <span class="price">£650 / mo</span>
+                        <button class="like-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+
+                <div class="visited-card">
+                    <div class="card-badges">
+                        <span class="badge status">For Rent</span>
+                    </div>
+                    <div class="visited-media">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" alt="Studio in Ilford">
+                    </div>
+                    <div class="visited-info">
+                        <h4 class="title-text">Studio Flat in Ilford, London</h4>
+                        <p class="attributes">Studio / Bathroom 1</p>
+                    </div>
+                    <div class="visited-footer">
+                        <span class="price">£900 / mo</span>
+                        <button class="like-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+<section id="feedback" class="content-section feedback-bg">
+
+    <div class="section-container">
+
+        <h2>Client Feedback</h2>
+
+        <p class="section-subtitle-center">
+            What our clients say about our rooms and apartments
+        </p>
+
+        <div class="review-btn-container">
+            <a href="https://forms.gle/eS4ZemVhpHJQYPUx7"
+               target="_blank"
+               class="review-btn">
+               ✍️ Write a Review
+            </a>
+        </div>
+
+        <div class="feedback-grid" id="reviews-container">
+
+            <div class="feedback-card">
+                <p style="text-align:center;">
+                    Loading reviews...
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-container">
+            <div class="contact-form-block">
+                <h3>Contact Us</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="userName">Your Name -</label>
+                        <input type="text" id="userName" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email Address -</label>
+                        <input type="email" id="userEmail" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Phone Number -</label>
+                        <input type="tel" id="userPhone" required autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="userMessage">Your Message -</label>
+                        <textarea id="userMessage" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send message</button>
+                </form>
+            </div>
+            <div class="social-channels">
+                <h4>Find us on</h4>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/rental_partner_limted?igsh=bDM3cTh5dTZicjRu" aria-label="Instagram"><i class="fab fa-instagram"></i> Insta</a>
+                    <a href="https://www.tiktok.com/@rental.partner.li2?_r=1&_t=ZS-97id4GVWe4D" aria-label="TikTok"><i class="fab fa-tiktok"></i> TikTok</a>
+                    <a href="https://www.facebook.com/share/1D2WaKNNWR/?mibextid=wwXIfr" aria-label="YouTube"><i class="fab fa-youtube"></i> YouTube</a>
+              <a href="#" aria-label="facebook"><i class="fab fa-facebook"></i> facebook</a>
+
+                </div>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            <p>&copy; 2026 Rental Partner Limited All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="detailsModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal-btn" id="closeDetails">&times;</button>
+            
+            <img id="modalImage" src="" alt="Property Preview" style="width: 100%; max-height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; display: block;">
+            
+            <h3 id="modalTitle">Property Title</h3>
+            <p id="modalPrice" class="modal-price">£0,000</p>
+            <p id="modalLocation"><i class="fas fa-map-marker-alt"></i> Location</p>
+            <hr>
+            <p>This property has premium security, local transportation links, pristine infrastructure settings, and direct contact confirmation availability via Rental Partner Limited systems.</p>
+            <button class="book-tour-btn">Book standard viewing tour</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
